@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOUNT VOLCANO - 12th Grade SMA</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            width: 916px;
+            height: 516px;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #334155;
+            border-radius: 8px;
+        }
+
+        /* Header Accent Grid */
+        .container {
+            display: grid;
+            grid-template-rows: 65px 1fr;
+            width: 100%;
+            height: 100%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-bottom: 2px solid #ef4444;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            color: #ef4444;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .meta-info {
+            text-align: right;
+        }
+
+        .meta-info .badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .meta-info .composer {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 240px 1fr 340px;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Column: Learning Objectives */
+        .sidebar {
+            background-color: #1e293b;
+            border-right: 1px solid #334155;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #f1f5f9;
+            border-left: 3px solid #ef4444;
+            padding-left: 6px;
+            font-weight: bold;
+        }
+
+        .objectives-list {
+            list-style-type: none;
+        }
+
+        .objectives-list li {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .objectives-list li::before {
+            content: "•";
+            color: #ef4444;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Middle Column: Material & Navigation Tabs */
+        .content-area {
+            background-color: #0f172a;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 6px;
+        }
+
+        .tab-btn {
+            background-color: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            padding: 6px 10px;
+            font-size: 11px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .tab-content {
+            display: none;
+            height: 100%;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .text-block p {
+            margin-bottom: 8px;
+        }
+
+        /* Procedure List Style */
+        .proc-step {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+        }
+        .proc-step strong {
+            color: #ef4444;
+        }
+
+        /* Quiz Specifics */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .quiz-nav {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .q-num-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .q-num-btn.active {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        
+        .q-num-btn.answered {
+            border-color: #10b981;
+        }
+
+        .question-box {
+            font-weight: 600;
+            margin-bottom: 8px;
+            min-height: 36px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .option-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover {
+            background: #2d3748;
+        }
+
+        .option-item.correct {
+            background: #065f46 !important;
+            border-color: #10b981 !important;
+            color: #a7f3d0;
+        }
+
+        .option-item.wrong {
+            background: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+
+        .feedback-box {
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            min-height: 16px;
+        }
+
+        /* Right Column: AR/3D */
+        .ar-sidebar {
+            background-color: #1e293b;
+            border-left: 1px solid #334155;
+            padding: 12px;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 10px;
+        }
+
+        .iframe-wrapper {
+            background-color: #0f172a;
+            border: 1px dashed #ef4444;
+            border-radius: 6px;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand">
+            <h1>MOUNT VOLCANO</h1>
+            <p>English for Natural Phenomena • Report Text & Explanation</p>
+        </div>
+        <div class="meta-info">
+            <span class="badge">Phase F • Grade 12 SMA</span>
+            <div class="composer">Hj. Lucky Lestari, S. Pd., M.M (SMAN 1 Subang)</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Left Sidebar: Learning Objectives -->
+        <section class="sidebar">
+            <div class="section-title">Learning Objectives</div>
+            <ul class="objectives-list">
+                <li>Identify the social function, text structure, and linguistics features of a report and explanation text about natural phenomena.</li>
+                <li>Comprehend technical vocabulary related to volcanic structures and active volcanic processes in English.</li>
+                <li>Analyze scientific sequences regarding how volcanoes erupt dynamically.</li>
+            </ul>
+        </section>
+
+        <!-- Middle Section: Dynamic Tabs -->
+        <section class="content-area">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('theory')">Theory (Report)</button>
+                <button class="tab-btn" onclick="switchTab('procedure')">Procedure (Process)</button>
+                <button class="tab-btn" onclick="switchTab('quiz')">Quiz Evaluation</button>
+            </div>
+
+            <!-- Theory Tab -->
+            <div id="theory" class="tab-content active">
+                <div class="text-block">
+                    <p><strong>Volcanoes</strong> are openings or vents in the Earth's crust that allow molten rock, toxic ash, and gases to escape from deep beneath the surface.</p>
+                    <p>They are primarily formed by tectonic plate activities moving apart or coming together. When magma rises from the Earth's mantle, it breaks through weak points in the crust.</p>
+                    <p>Upon breaking surface boundaries, this substance is renamed <strong>lava</strong>. Over multiple generations of repetitive eruptions, the accumulation of cooled lava and debris gradually builds a mountainous structure.</p>
+                </div>
+            </div>
+
+            <!-- Procedure Tab -->
+            <div id="procedure" class="tab-content">
+                <div class="proc-step">
+                    <strong>1. Magma Accumulation:</strong> Hot molten rock originates from the mantle and collects inside a magma chamber beneath the crust.
+                </div>
+                <div class="proc-step">
+                    <strong>2. Pressure Buildup:</strong> High-density gas bubbles dissolve and expand within the confined chamber, multiplying interior pressure.
+                </div>
+                <div class="proc-step">
+                    <strong>3. Ascent:</strong> The intense pressure forces the magma upward through a main vertical pipe or structural vents.
+                </div>
+                <div class="proc-step">
+                    <strong>4. Eruption:</strong> The volcano erupts violently, discharging hazardous lava currents, pyroclastic flows, and ash clouds into the external atmosphere.
+                </div>
+            </div>
+
+            <!-- Quiz Evaluation Tab -->
+            <div id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <div class="quiz-nav" id="quiz-nav">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="question-box" id="question-text">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="options-list" id="options-box">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="feedback-box" id="feedback-text"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar: 3D/AR Frame Space -->
+        <section class="ar-sidebar">
+            <div class="section-title">Simulasi 3D/AR Viewer</div>
+            <div class="iframe-wrapper">
+                <iframe src="https://viewer.assemblrworld.com/Embed/-h69c4C6KYFGfFbA3wJc" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen>
+                </iframe>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // Tab System Configuration
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Quiz Questions System (5 questions, 5 options each, 1 correct)
+    const quizData = [
+        {
+            q: "What is the molten rock called before it breaches or reaches the Earth's surface?",
+            options: ["Lava", "Magma", "Ash", "Crust", "Vent"],
+            correct: 1, // Magma
+            feedback: "Correct! Magma is inside the earth; it is called lava once erupted outside."
+        },
+        {
+            q: "Which specific process causes the magma to force its way upward dynamically?",
+            options: ["High atmospheric pressure", "Tectonic plate freezing", "Intense gas pressure buildup", "Gravitational pull", "Ocean currents"],
+            correct: 2, // Intense gas pressure buildup
+            feedback: "Spot on! Expanding gas within the magma chamber builds up high pressure."
+        },
+        {
+            q: "Geologically, a volcano is defined as a violent opening or vent in the Earth's...",
+            options: ["Core", "Mantle", "Atmosphere", "Crust", "Stratosphere"],
+            correct: 3, // Crust
+            feedback: "Excellent! Volcanoes are vents running through the outer layer (crust)."
+        },
+        {
+            q: "What is the primary descriptive communicative purpose of an English Report Text?",
+            options: ["To entertain readers with myths", "To describe a specific object subjectively", "To present generalized factual information", "To persuade readers to run away", "To relate personal narrative histories"],
+            correct: 2, // To present generalized factual information
+            feedback: "Great job! A Report text delivers general scientific facts about natural phenomena."
+        },
+        {
+            q: "What repetitive event constructs the signature mountain shape over a long period?",
+            options: ["Condensation cycles", "Evaporation streams", "Repetitive eruptive sequences", "Intermittent earthquakes", "Deep-sea sedimentation"],
+            correct: 2, // Repetitive eruptive sequences
+            feedback: "Correct! Layered accumulation from continuous eruptions builds the mountain peak."
+        }
+    ];
+
+    let currentQuestionIdx = 0;
+    let selectedAnswers = Array(quizData.length).fill(null);
+
+    function initQuiz() {
+        const navBox = document.getElementById('quiz-nav');
+        navBox.innerHTML = '';
+        
+        quizData.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.className = `q-num-btn ${idx === currentQuestionIdx ? 'active' : ''}`;
+            btn.innerText = idx + 1;
+            btn.onclick = () => loadQuestion(idx);
+            navBox.appendChild(btn);
+        });
+
+        loadQuestion(currentQuestionIdx);
+    }
+
+    function loadQuestion(idx) {
+        currentQuestionIdx = idx;
+        
+        // Update Nav Active State
+        document.querySelectorAll('.q-num-btn').forEach((btn, bIdx) => {
+            btn.className = `q-num-btn ${bIdx === currentQuestionIdx ? 'active' : ''}`;
+            if (selectedAnswers[bIdx] !== null) {
+                btn.classList.add('answered');
+            }
+        });
+
+        const currentQ = quizData[idx];
+        document.getElementById('question-text').innerText = `${idx + 1}. ${currentQ.q}`;
+        
+        const optionsBox = document.getElementById('options-box');
+        optionsBox.innerHTML = '';
+        
+        const feedbackBox = document.getElementById('feedback-text');
+        feedbackBox.innerText = '';
+
+        currentQ.options.forEach((opt, oIdx) => {
+            const optBtn = document.createElement('div');
+            optBtn.className = 'option-item';
+            optBtn.innerText = `${String.fromCharCode(65 + oIdx)}) ${opt}`;
+            
+            // If already answered, show historical state
+            if (selectedAnswers[idx] !== null) {
+                if (oIdx === currentQ.correct) optBtn.classList.add('correct');
+                if (selectedAnswers[idx] === oIdx && oIdx !== currentQ.correct) optBtn.classList.add('wrong');
+                feedbackBox.innerText = currentQ.feedback;
+            } else {
+                optBtn.onclick = () => handleAnswerSelect(oIdx);
+            }
+            
+            optionsBox.appendChild(optBtn);
+        });
+    }
+
+    function handleAnswerSelect(optionIdx) {
+        if (selectedAnswers[currentQuestionIdx] !== null) return; // Block re-clicking
+        
+        selectedAnswers[currentQuestionIdx] = optionIdx;
+        loadQuestion(currentQuestionIdx); // Refresh view to lock answers and apply styles
+    }
+
+    // Initialize on load
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>
